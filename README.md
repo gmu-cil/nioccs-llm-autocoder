@@ -18,4 +18,4 @@ No license has been added yet.
 
 ## Acknowledgement
 
-This project has been funded by the Virginia Department of Labor and Industry (VDOLI), based on the Mason-DOLI Innovation Lab.
+This work was funded by the Virginia Department of Labor and Industry (VDOLI) through the Mason-DOLI Innovation Lab at George Mason University.
