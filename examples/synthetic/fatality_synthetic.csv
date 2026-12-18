@@ -1,0 +1,25 @@
+Insp #,Event Date,Estab Name/DBA,Insp Site NAICS,What was the employee doing just before the incident occurred?,What happened?
+9100000,4/20/2022,Velmont Group LLC,238160,Removing old shingles from a house roof,Slipped on the roof and fell about 18 feet to the driveway
+9100001,10/3/2018,Duskwater Builders LLC,561730,Cutting limbs from a tree with a chainsaw from a bucket truck,A cut limb swung back and struck the worker
+9100002,11/11/2019,Pinecrest Holdings LLC,238210,Installing light fixtures in a new office building,Contacted an energized circuit and received a shock
+9100003,12/11/2018,Corvane Holdings LLC,493110,Driving a forklift loaded with pallets across the warehouse,The forklift tipped over on a ramp
+9100004,1/28/2023,Duskwater Builders LLC,332312,Welding brackets onto a steel frame,Molten slag fell into the worker's boot
+9100005,2/14/2022,Larkmoor Works LLC,332119,Feeding sheet metal blanks into a punch press,The press ram came down on the worker's hand
+9100006,9/17/2024,Corvane Group LLC,484121,Driving a tractor-trailer on an interstate highway,The truck left the road and overturned
+9100007,12/20/2021,Pinecrest Holdings LLC,623110,Helping a nursing-home resident move from bed to a wheelchair,The resident fell against the worker
+9100008,11/16/2023,Larkmoor Holdings LLC,722511,Cooking orders at the grill in a restaurant kitchen,Grease from the fryer splashed onto the worker
+9100009,7/14/2019,Ostrander Group LLC,611110,Mopping the floor of a school hallway,Slipped on the wet floor and fell
+9100010,9/16/2020,Pinecrest Builders LLC,493110,Carrying boxes from a delivery truck into the stockroom,Tripped over a pallet and fell
+9100011,7/18/2023,Duskwater Group LLC,551114,Walking across the parking lot,Slipped on ice and fell
+9100012,12/23/2024,Duskwater Services LLC,238160,Removing old shingles from a house roof,Slipped on the roof and fell about 18 feet to the driveway
+9100013,2/21/2020,Corvane Holdings LLC,561730,Cutting limbs from a tree with a chainsaw from a bucket truck,A cut limb swung back and struck the worker
+9100014,1/3/2018,Corvane Builders LLC,238210,Installing light fixtures in a new office building,Contacted an energized circuit and received a shock
+9100015,10/2/2024,Brambleton Builders LLC,493110,Driving a forklift loaded with pallets across the warehouse,The forklift tipped over on a ramp
+9100016,11/19/2022,Quillfield Services LLC,332312,Welding brackets onto a steel frame,Molten slag fell into the worker's boot
+9100017,10/23/2022,Brambleton Works LLC,332119,Feeding sheet metal blanks into a punch press,The press ram came down on the worker's hand
+9100018,9/14/2021,Quillfield Group LLC,484121,Driving a tractor-trailer on an interstate highway,The truck left the road and overturned
+9100019,7/3/2018,Corvane Services LLC,623110,Helping a nursing-home resident move from bed to a wheelchair,The resident fell against the worker
+9100020,6/22/2020,Pinecrest Group LLC,722511,Cooking orders at the grill in a restaurant kitchen,Grease from the fryer splashed onto the worker
+9100021,3/19/2022,Duskwater Group LLC,611110,Mopping the floor of a school hallway,Slipped on the wet floor and fell
+9100022,11/23/2018,Duskwater Group LLC,452319,Carrying boxes from a delivery truck into the stockroom,Tripped over a pallet and fell
+9100023,8/28/2024,Quillfield Services LLC,551114,Walking across the parking lot,Slipped on ice and fell

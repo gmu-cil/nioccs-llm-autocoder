@@ -1,0 +1,6 @@
+pandas>=2.0
+openpyxl>=3.1
+httpx>=0.27
+# provider SDKs / auth, install the ones you use
+anthropic>=0.40        # --provider anthropic
+google-auth>=2.30      # --provider vertex
