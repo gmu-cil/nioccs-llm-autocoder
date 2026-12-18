@@ -15,3 +15,7 @@ This is research code. It is not an official NIOSH tool.
 ## License
 
 No license has been added yet.
+
+## Acknowledgement
+
+This project has been funded by the Virginia Department of Labor and Industry (VDOLI), based on the Mason-DOLI Innovation Lab.
