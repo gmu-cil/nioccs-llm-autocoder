@@ -36,19 +36,20 @@ Every model got the same prompts (`prompts/`) and the same NIOCCS step. Each mod
 
 | Model | Records coded (of 723) | Exact, of coded records judged | Plausible, of coded records judged | Exact, of all 723 records | Plausible, of all 723 records | API cost for the run |
 |---|---|---|---|---|---|---|
+| Gemini 4 Hydrogen | 606 | **82.6%** (483 / 585) | **93.7%** (548 / 585) | **66.8%** | 75.8% | $3.67 |
+| Claude Sonnet 5.5 | 688 | 79.5% (477 / 600) | 91.5% (549 / 600) | 66.0% | **75.9%** | $0.40 (Batch API) |
 | GPT-4o-mini (original pipeline) | 679 | 66.0% (391 / 592) | 85.8% (508 / 592) | 54.1% | 70.3% | not recorded |
-| Claude Sonnet 5.5 | 688 | 79.5% (477 / 600) | 91.5% (549 / 600) | 66.0% | 75.9% | $0.40 (Batch API) |
-| Gemini 4 Hydrogen | 606 | 82.6% (483 / 585) | 93.7% (548 / 585) | 66.8% | 75.8% | $3.67 |
 | GPT-6 Luna | pending | pending | pending | pending | pending | – |
 
 By record type (exact / plausible, of coded records judged):
 
 | Model | Fatality investigations (390) | Severe injury reports (333) |
 |---|---|---|
-| GPT-4o-mini | 70.9% / 89.1% | 59.5% / 81.3% |
+| Gemini 4 Hydrogen | **88.0%** / **96.7%** | **75.3%** / **89.6%** |
 | Claude Sonnet 5.5 | 83.3% / 94.5% | 74.3% / 87.4% |
-| Gemini 4 Hydrogen | 88.0% / 96.7% | 75.3% / 89.6% |
+| GPT-4o-mini | 70.9% / 89.1% | 59.5% / 81.3% |
 
+- Rows are ordered by exact accuracy over all 723 records (ties broken by plausible accuracy); the best figure in each accuracy column is in bold.
 - **Records coded** counts records that got an occupation code; the rest got "Unknown" from the model or "Insufficient Information" from NIOCCS. Records the reviewer found too vague to code are left out of the "of coded records judged" columns. The "of all 723 records" columns count every record without a correct code as a miss, so a model cannot score higher just by coding fewer records: Gemini 4 Hydrogen codes fewer records than the others but gets about as many right overall as Claude Sonnet 5.5.
 - Claude Sonnet 5.5 and GPT-6 Luna accept only their default temperature, so they ran at the default; GPT-4o-mini and Gemini 4 Hydrogen ran at 0.2.
 
@@ -83,9 +84,9 @@ NIOCCS works best with short titles, but the prompt does not fix a length. This 
 
 | Model | Titles longer than 3 words | SOC code changed after shortening | Exact / plausible (of coded records judged), before → after |
 |---|---|---|---|
-| GPT-4o-mini | 4 | 1 | 66.0% / 85.8% → 66.2% / 86.0% |
+| Gemini 4 Hydrogen | 4 | 0 | **82.6%** / **93.7%** → **82.6%** / **93.7%** (unchanged) |
 | Claude Sonnet 5.5 | 71 | 18 | 79.5% / 91.5% → 79.5% / 91.5% |
-| Gemini 4 Hydrogen | 4 | 0 | unchanged |
+| GPT-4o-mini | 4 | 1 | 66.0% / 85.8% → 66.2% / 86.0% |
 
 Long titles occur mainly with Claude Sonnet 5.5, which sometimes returns a title with a qualifier or an explanation; shortening them changed some codes but not the overall accuracy.
 
