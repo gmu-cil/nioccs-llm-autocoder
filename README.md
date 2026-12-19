@@ -29,31 +29,65 @@ These reference codes are themselves coder judgments, not a true gold standard. 
 
 **Dataset:** 723 Virginia records: 390 fatality and catastrophe investigations (2014–2025) and 333 OSHA severe injury reports (2015–2025). The records are not included in this repository.
 
-Every model got the same prompts (`prompts/`) and the same NIOCCS step. The original pipeline used GPT-4o-mini; its 722 labelled results were checked by hand by the project team (correct, incorrect, or unsure / not enough information).
+Every model got the same prompts (`prompts/`) and the same NIOCCS step. Each model's codes were then reviewed blind by one independent reviewer (an LLM judge, Claude Fable 5.2, given the record and the code but not which model produced it) at two levels:
 
-| Model | Records coded (of 723) | Manual review: correct among records judged | Same detailed code as GPT-4o-mini | Same major group as GPT-4o-mini | API cost for the run |
-|---|---|---|---|---|---|
-| GPT-4o-mini (original pipeline) | 679 | 90.3% (547 of 606) | – | – | not recorded |
-| Claude Sonnet 5.5 | 688 | not yet reviewed | 59.1% | 79.9% | $0.40 (Batch API) |
-| Gemini 4 Hydrogen | 606 | not yet reviewed | 64.4% | 82.0% | $3.67 |
-| GPT-6 Luna | pending | pending | pending | pending | – |
+- **Exact:** the code is the single most specific correct SOC 2018 detailed occupation for the worker.
+- **Plausible:** the code is a reasonable occupation for the worker (a broader, "would a coder accept it" standard).
 
-- **Records coded** counts records that received an occupation code; the rest got "Unknown" from the model or "Insufficient Information" from NIOCCS. Gemini 4 Hydrogen answers "Unknown" much more often than the others.
-- **Agreement columns** compare each model with GPT-4o-mini on the records both coded. Where a model chose the same code as GPT-4o-mini, the manual review marked 94% of those codes correct (Claude Sonnet 5.5: 326 of 346; Gemini 4 Hydrogen: 335 of 358). Disagreements are not errors by themselves: the manual review only covered GPT-4o-mini's codes, so a different code from another model is unscored, not wrong.
-- **Manual review** is the project team's judgment of whether the code was a plausible occupation for the worker. It was not always a check of the most specific code, so it reads more like "a plausible occupation" than exact-code accuracy. An independent review of every model's codes at both levels, exact and plausible, is in progress and will be added here.
+| Model | Records coded (of 723) | Exact, of coded records judged | Plausible, of coded records judged | Exact, of all 723 records | Plausible, of all 723 records | API cost for the run |
+|---|---|---|---|---|---|---|
+| GPT-4o-mini (original pipeline) | 679 | 66.0% (391 / 592) | 85.8% (508 / 592) | 54.1% | 70.3% | not recorded |
+| Claude Sonnet 5.5 | 688 | 79.5% (477 / 600) | 91.5% (549 / 600) | 66.0% | 75.9% | $0.40 (Batch API) |
+| Gemini 4 Hydrogen | 606 | 82.6% (483 / 585) | 93.7% (548 / 585) | 66.8% | 75.8% | $3.67 |
+| GPT-6 Luna | pending | pending | pending | pending | pending | – |
+
+By record type (exact / plausible, of coded records judged):
+
+| Model | Fatality investigations (390) | Severe injury reports (333) |
+|---|---|---|
+| GPT-4o-mini | 70.9% / 89.1% | 59.5% / 81.3% |
+| Claude Sonnet 5.5 | 83.3% / 94.5% | 74.3% / 87.4% |
+| Gemini 4 Hydrogen | 88.0% / 96.7% | 75.3% / 89.6% |
+
+- **Records coded** counts records that got an occupation code; the rest got "Unknown" from the model or "Insufficient Information" from NIOCCS. Records the reviewer found too vague to code are left out of the "of coded records judged" columns. The "of all 723 records" columns count every record without a correct code as a miss, so a model cannot score higher just by coding fewer records: Gemini 4 Hydrogen codes fewer records than the others but gets about as many right overall as Claude Sonnet 5.5.
 - Claude Sonnet 5.5 and GPT-6 Luna accept only their default temperature, so they ran at the default; GPT-4o-mini and Gemini 4 Hydrogen ran at 0.2.
+
+### How we evaluated
+
+Injury narratives do not come with a true occupation code, so every accuracy figure here depends on who judged the codes and how strictly. Three different yardsticks appear in this README; their numbers are not interchangeable.
+
+**1. The project team's original manual review (GPT-4o-mini only).** When the pipeline was built, a team member looked at each GPT-4o-mini result and marked it correct, incorrect, or unsure / not enough information. The question was mostly whether the code was a plausible occupation for the worker, not whether it was the single most specific code. Of the 722 records reviewed: 547 correct, 59 incorrect, 116 unsure.
+
+| Counting unsure as… | All records | Fatality investigations | Severe injury reports |
+|---|---|---|---|
+| left out | 90.3% (547 / 606) | 91.8% (302 / 329) | 88.4% (245 / 277) |
+| wrong | 75.8% (547 / 722) | 77.4% (302 / 390) | 73.8% (245 / 332) |
+
+**2. The blind independent review (all models, the tables above).** One reviewer, an LLM (Claude Fable 5.2), looked at every distinct record-and-code pair from every model without being told which model produced the code. For each pair it answered:
+
+- **Exact:** is this the single most specific correct SOC 2018 detailed occupation (6-digit code) for the worker? A different detailed code that fits better makes it "no", even if the given code is close.
+- **Plausible:** is this a reasonable occupation for the worker, one a coder reviewing it would accept? This is the looser standard and is closest to the original manual review.
+- **Insufficient:** the record does not say enough to tell the worker's occupation. Such records are left out of the "of coded records judged" columns.
+
+Two denominators are shown. "Of coded records judged" scores only the records where a model gave a code and the record was not too vague. "Of all 723 records" counts every record without a correct code as a miss, including records where the model answered "Unknown", so models that code fewer records are not rewarded for it.
+
+To see how this reviewer compares with the project team, it first judged a blind sample of 150 records the team had already reviewed (50 correct, 50 incorrect, 50 unsure). On the records both called correct or incorrect, they agreed 72% of the time; the team was sometimes stricter (it marked some plausible codes incorrect) and often marked "unsure" where the reviewer could infer an occupation. The reviewer is a single AI judge, not a trained human coder: its figures are a consistent yardstick for comparing models, not ground truth.
+
+**3. The published NIOCCS reference.** Davis et al. (2021) compared NIOCCS codes for death-certificate job titles with codes already assigned by coders. That is a different dataset (written job titles, not injury narratives) and a different yardstick (agreement with another coding, not a review of correctness), so it gives a sense of scale rather than a direct comparison.
+
+**Why the numbers differ.** The same GPT-4o-mini results score 90.3% under the original review, 85.8% plausible and 66.0% exact under the blind review: the stricter the question, the lower the number. Compare models within one yardstick, using the blind review columns.
 
 ### Separate check: shortening long job titles
 
 NIOCCS works best with short titles, but the prompt does not fix a length. This separate run (not part of the table above, whose prompt is the same for every model) asked each model to shorten its own titles longer than three words, then re-ran NIOCCS:
 
-| Model | Titles longer than 3 words | SOC code changed after shortening |
-|---|---|---|
-| GPT-4o-mini | 4 | 1 |
-| Claude Sonnet 5.5 | 71 | 18 |
-| Gemini 4 Hydrogen | 4 | 0 |
+| Model | Titles longer than 3 words | SOC code changed after shortening | Exact / plausible (of coded records judged), before → after |
+|---|---|---|---|
+| GPT-4o-mini | 4 | 1 | 66.0% / 85.8% → 66.2% / 86.0% |
+| Claude Sonnet 5.5 | 71 | 18 | 79.5% / 91.5% → 79.5% / 91.5% |
+| Gemini 4 Hydrogen | 4 | 0 | unchanged |
 
-Long titles matter mainly for Claude Sonnet 5.5, which sometimes returns a title with a qualifier or an explanation.
+Long titles occur mainly with Claude Sonnet 5.5, which sometimes returns a title with a qualifier or an explanation; shortening them changed some codes but not the overall accuracy.
 
 ## Repository contents
 
