@@ -15,6 +15,8 @@ The same prompts and the same two steps are used whichever LLM writes the job ti
 
 ## Results
 
+*Results as of December 2026: each model as served by its provider then, and the NIOCCS web API as it answered then. Later model or NIOCCS versions may give different results.*
+
 ### Published reference: NIOCCS on job-title text
 
 NIOCCS is built for job titles that people write themselves. Its published accuracy on that kind of input:
@@ -37,15 +39,16 @@ Every model got the same prompts (`prompts/`) and the same NIOCCS step. Each mod
 | Model | Records coded (of 723) | Exact, of coded records judged | Plausible, of coded records judged | Exact, of all 723 records | Plausible, of all 723 records | API cost for the run |
 |---|---|---|---|---|---|---|
 | Gemini 4 Hydrogen | 606 | **82.6%** (483 / 585) | **93.7%** (548 / 585) | **66.8%** | 75.8% | $3.67 |
-| Claude Sonnet 5.5 | 688 | 79.5% (477 / 600) | 91.5% (549 / 600) | 66.0% | **75.9%** | $0.40 (Batch API) |
+| GPT-6 Luna | 681 | 79.7% (482 / 605) | 92.1% (557 / 605) | 66.7% | **77.0%** | $0.02 (Batch API) |
+| Claude Sonnet 5.5 | 688 | 79.5% (477 / 600) | 91.5% (549 / 600) | 66.0% | 75.9% | $0.40 (Batch API) |
 | GPT-4o-mini (original pipeline) | 679 | 66.0% (391 / 592) | 85.8% (508 / 592) | 54.1% | 70.3% | not recorded |
-| GPT-6 Luna | pending | pending | pending | pending | pending | – |
 
 By record type (exact / plausible, of coded records judged):
 
 | Model | Fatality investigations (390) | Severe injury reports (333) |
 |---|---|---|
 | Gemini 4 Hydrogen | **88.0%** / **96.7%** | **75.3%** / **89.6%** |
+| GPT-6 Luna | 85.3% / 94.2% | 72.2% / 89.2% |
 | Claude Sonnet 5.5 | 83.3% / 94.5% | 74.3% / 87.4% |
 | GPT-4o-mini | 70.9% / 89.1% | 59.5% / 81.3% |
 
@@ -85,6 +88,7 @@ NIOCCS works best with short titles, but the prompt does not fix a length. This 
 | Model | Titles longer than 3 words | SOC code changed after shortening | Exact / plausible (of coded records judged), before → after |
 |---|---|---|---|
 | Gemini 4 Hydrogen | 4 | 0 | **82.6%** / **93.7%** → **82.6%** / **93.7%** (unchanged) |
+| GPT-6 Luna | 26 | 4 | 79.7% / 92.1% → 79.3% / 91.7% |
 | Claude Sonnet 5.5 | 71 | 18 | 79.5% / 91.5% → 79.5% / 91.5% |
 | GPT-4o-mini | 4 | 1 | 66.0% / 85.8% → 66.2% / 86.0% |
 
